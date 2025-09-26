@@ -242,6 +242,17 @@ body {
     padding: 2rem;
 }
 
+/* Personal info form grid: force two columns on medium screens and up */
+.personal-grid {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .personal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .info-item {
     position: relative;
     padding: 1rem;
@@ -249,12 +260,52 @@ body {
     background: rgba(245, 158, 11, 0.08);
     border: 1px solid rgba(245, 158, 11, 0.25);
     transition: all 0.3s ease;
+    cursor: text;
 }
 
 .info-item:hover {
     background: rgba(245, 158, 11, 0.14);
     border-color: rgba(245, 158, 11, 0.4);
     transform: translateY(-2px);
+}
+
+/* Highlight the field when any child input/select/textarea is focused */
+.info-item:focus-within {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+/* Inputs and selects styling consistency */
+.info-item input,
+.info-item select,
+.info-item textarea {
+    width: 100%;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    outline: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+}
+
+/* Custom styled select with chevron */
+.info-item select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding: 0.75rem 2.25rem 0.75rem 0; /* room for arrow */
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FCD34D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 18px 18px;
+}
+
+/* Dropdown menu colors (best-effort; browser-dependent) */
+.info-item select option {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
 }
 
 .info-label {

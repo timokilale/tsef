@@ -1,8 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../contexts/TranslationContext';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 import './FlowingAwards.css';
 
 const BusinessEduPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const cursorRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -243,38 +247,14 @@ const BusinessEduPage: React.FC = () => {
       <div className="floating-orb" />
 
       {/* Header */}
-      <header className="header" ref={headerRef}>
-        <div className="container mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="logo">
-                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="url(#gradient1)"/>
-                  <defs>
-                    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style={{stopColor:'#FCD34D'}}/>
-                      <stop offset="100%" style={{stopColor:'#F59E0B'}}/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-              <h1 className="title text-2xl font-bold">MJASIRIAMALI JASIRI AWARDS</h1>
-            </div>
-            <div className="flex items-center gap-2 bg-gray-800/50 backdrop-blur-md rounded-full px-4 py-2 border border-yellow-500/20">
-              <span className="text-yellow-400 font-medium">EN</span>
-              <span className="text-gray-500">|</span>
-              <span className="text-gray-400">SW</span>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header headerRef={headerRef} handleCursorEnter={handleCursorEnter} handleCursorLeave={handleCursorLeave} />
 
       {/* Main Content */}
       <main className="container mx-auto px-6 py-16">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="main-title reveal-text">Entrepreneurship & Education</h1>
-            <p className="main-subtitle reveal-text">Tell us about your business and educational background to showcase your entrepreneurial journey.</p>
+            <h1 className="main-title reveal-text">{t('businessEduPage.title')}</h1>
+            <p className="main-subtitle reveal-text">{t('businessEduPage.subtitle')}</p>
           </div>
 
           <div className="section-card" data-delay="100" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
@@ -283,59 +263,60 @@ const BusinessEduPage: React.FC = () => {
                 <div className="section-icon">
                   <span className="material-symbols-outlined" style={{fontSize: '18px'}}>business_center</span>
                 </div>
-                Business & Education Details
+                {t('businessEduPage.sectionTitle')}
               </div>
             </div>
             
             <div className="p-8 space-y-8">
               <div className="info-grid">
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Type of Entrepreneurship</div>
+                  <div className="info-label">{t('businessEduPage.entrepreneurshipType')}</div>
                   <select className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}}>
-                    <option value="">Select your entrepreneurship type</option>
-                    <option value="technology">Technology</option>
-                    <option value="agriculture">Agriculture</option>
-                    <option value="creative">Creative Arts</option>
-                    <option value="tourism">Tourism</option>
-                    <option value="other">Other</option>
+                    <option value="">{t('businessEduPage.entrepreneurshipPlaceholder')}</option>
+                    <option value="technology">{t('businessEduPage.entrepreneurshipTechnology')}</option>
+                    <option value="agriculture">{t('businessEduPage.entrepreneurshipAgriculture')}</option>
+                    <option value="creative">{t('businessEduPage.entrepreneurshipCreative')}</option>
+                    <option value="tourism">{t('businessEduPage.entrepreneurshipTourism')}</option>
+                    <option value="other">{t('businessEduPage.entrepreneurshipOther')}</option>
                   </select>
                 </div>
                 
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Education Level</div>
+                  <div className="info-label">{t('businessEduPage.educationLevel')}</div>
                   <select className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}}>
-                    <option value="">Select your highest level of education</option>
-                    <option value="primary">Primary</option>
-                    <option value="secondary">Secondary</option>
-                    <option value="university">University</option>
-                    <option value="postgraduate">Post-Graduate</option>
+                    <option value="">{t('businessEduPage.educationPlaceholder')}</option>
+                    <option value="primary">{t('businessEduPage.educationPrimary')}</option>
+                    <option value="secondary">{t('businessEduPage.educationSecondary')}</option>
+                    <option value="university">{t('businessEduPage.educationAdvanced')}</option>
+                    <option value="postgraduate">{t('businessEduPage.educationUndergraduate')}</option>
+                    <option value="doctorate">{t('businessEduPage.educationPostgraduate')}</option>
                   </select>
                 </div>
               </div>
 
               <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                <div className="info-label">Describe your entrepreneurship in detail</div>
+                <div className="info-label">{t('businessEduPage.entrepreneurshipDescription')}</div>
                 <textarea 
                   rows={5} 
-                  placeholder="Provide a comprehensive overview of your business, including its mission, products/services, target market, and unique selling propositions." 
+                  placeholder={t('businessEduPage.entrepreneurshipDescriptionPlaceholder')} 
                   className="w-full bg-transparent border-none outline-none resize-none" 
                   style={{color: 'var(--text-secondary)'}}
                 />
               </div>
 
               <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                <div className="info-label">Upload Video (Max 100MB)</div>
+                <div className="info-label">{t('businessEduPage.videoUpload')}</div>
                 <div className="mt-4 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed rounded-lg" style={{ borderColor: 'rgba(245, 158, 11, 0.25)' }}>
                   <div className="space-y-1 text-center">
                     <span className="material-symbols-outlined text-5xl" style={{ color: 'var(--text-muted)' }}>cloud_upload</span>
                     <div className="flex text-sm" style={{ color: 'var(--text-muted)' }}>
                       <label htmlFor="file-upload" className="relative cursor-pointer rounded-md font-medium text-primary hover:text-primary/80">
-                        <span>Upload a file</span>
+                        <span>{t('common.uploadFile')}</span>
                         <input id="file-upload" name="file-upload" type="file" className="sr-only" />
                       </label>
-                      <p className="pl-1">or drag and drop</p>
+                      <p className="pl-1">{t('common.dragAndDrop')}</p>
                     </div>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>MP4, MOV, AVI up to 100MB</p>
+                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('businessEduPage.videoFormats')}</p>
                   </div>
                 </div>
               </div>
@@ -348,7 +329,7 @@ const BusinessEduPage: React.FC = () => {
                   onMouseLeave={handleCursorLeave}
                 >
                   <span className="material-symbols-outlined mr-2">arrow_back</span>
-                  Back
+                  {t('common.back')}
                 </button>
                 <button 
                   onClick={() => navigate('/register/upload')} 
@@ -356,7 +337,7 @@ const BusinessEduPage: React.FC = () => {
                   onMouseEnter={handleCursorEnter} 
                   onMouseLeave={handleCursorLeave}
                 >
-                  Next
+                  {t('common.next')}
                   <span className="material-symbols-outlined ml-2">arrow_forward</span>
                 </button>
               </div>
@@ -366,28 +347,7 @@ const BusinessEduPage: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="footer">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-center mb-8">
-            <div className="logo">
-              <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="url(#gradient2)"/>
-                <defs>
-                  <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{stopColor:'#FCD34D'}}/>
-                    <stop offset="50%" style={{stopColor:'#F59E0B'}}/>
-                    <stop offset="100%" style={{stopColor:'#10B981'}}/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-          <h3 className="text-2xl font-bold text-yellow-400 mb-4">Tanzania Small Scale Entrepreneurs Foundation (TSEF)</h3>
-          <p className="text-gray-400 mb-2">P.O. Box 12345, Dar es Salaam, Tanzania</p>
-          <p className="text-gray-400 mb-2">info@tsef.or.tz | +255 123 456 789</p>
-          <p className="text-xs text-gray-500 mt-8">© 2024 TSEF. All rights reserved. Empowering Tanzanian Entrepreneurs.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 };

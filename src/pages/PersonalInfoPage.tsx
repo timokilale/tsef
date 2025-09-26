@@ -1,8 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../contexts/TranslationContext';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 import './FlowingAwards.css';
 
 const PersonalInfoPage: React.FC = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const cursorRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -227,6 +231,27 @@ const PersonalInfoPage: React.FC = () => {
     }
   };
 
+  // Make entire info-item clickable to focus its inner input/select/textarea
+  const handleInfoGridClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const item = target.closest('.info-item') as HTMLElement | null;
+    if (!item) return;
+
+    const interactive = item.querySelector('input, select, textarea, [contenteditable="true"]') as HTMLElement | null;
+    if (interactive) {
+      // Focus the element
+      (interactive as HTMLElement).focus();
+      // For inputs, also trigger a click to open pickers/keyboard where applicable
+      if (interactive.tagName.toLowerCase() === 'input') {
+        (interactive as HTMLInputElement).click();
+        // Attempt to open native date picker when supported
+        try {
+          (interactive as any).showPicker?.();
+        } catch {}
+      }
+    }
+  };
+
   return (
     <>
       <div 
@@ -244,38 +269,14 @@ const PersonalInfoPage: React.FC = () => {
       <div className="floating-orb" />
 
       {/* Header */}
-      <header className="header" ref={headerRef}>
-        <div className="container mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="logo">
-                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="url(#gradient1)"/>
-                  <defs>
-                    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style={{stopColor:'#FCD34D'}}/>
-                      <stop offset="100%" style={{stopColor:'#F59E0B'}}/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-              <h1 className="title text-2xl font-bold">MJASIRIAMALI JASIRI AWARDS</h1>
-            </div>
-            <div className="flex items-center gap-2 bg-gray-800/50 backdrop-blur-md rounded-full px-4 py-2 border border-yellow-500/20">
-              <span className="text-yellow-400 font-medium">EN</span>
-              <span className="text-gray-500">|</span>
-              <span className="text-gray-400">SW</span>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Header headerRef={headerRef} handleCursorEnter={handleCursorEnter} handleCursorLeave={handleCursorLeave} />
 
       {/* Main Content */}
       <main className="container mx-auto px-6 py-16">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="main-title reveal-text">Personal Information</h1>
-            <p className="main-subtitle reveal-text">Join the Celebration of Tanzanian Entrepreneurship - Register for the Mjasiriamali Jasiri Awards</p>
+            <h1 className="main-title reveal-text">{t('personalInfoPage.title')}</h1>
+            <p className="main-subtitle reveal-text">{t('personalInfoPage.subtitle')}</p>
           </div>
 
           <div className="section-card" data-delay="100" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
@@ -284,64 +285,64 @@ const PersonalInfoPage: React.FC = () => {
                 <div className="section-icon">
                   <span className="material-symbols-outlined" style={{fontSize: '18px'}}>person</span>
                 </div>
-                Personal Details
+                {t('personalInfoPage.sectionTitle')}
               </div>
             </div>
             
             <form className="p-8 space-y-8" onSubmit={(e) => { e.preventDefault(); navigate('/register/business'); }}>
-              <div className="info-grid">
+              <div className="info-grid personal-grid" onClick={handleInfoGridClick}>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Email Address *</div>
-                  <input type="email" placeholder="your.email@example.com" required className="w-full bg-transparent border-none outline-none text-var(--text-secondary) placeholder-var(--text-muted)" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.firstName')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.firstNamePlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">First Name</div>
-                  <input type="text" placeholder="e.g. John" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.lastName')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.lastNamePlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Last Name</div>
-                  <input type="text" placeholder="e.g. Doe" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.email')}</div>
+                  <input type="email" placeholder={t('personalInfoPage.emailPlaceholder')} required className="w-full bg-transparent border-none outline-none text-var(--text-secondary) placeholder-var(--text-muted)" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Mobile Number</div>
-                  <input type="tel" placeholder="+255 7XX XXX XXX" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.mobile')}</div>
+                  <input type="tel" placeholder={t('personalInfoPage.mobilePlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Street</div>
-                  <input type="text" placeholder="Your street address" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.street')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.streetPlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Ward</div>
-                  <input type="text" placeholder="e.g. Kinondoni" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.ward')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.wardPlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">District</div>
-                  <input type="text" placeholder="e.g. Kinondoni Municipal" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.district')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.districtPlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Region</div>
-                  <input type="text" placeholder="e.g. Dar es Salaam" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
+                  <div className="info-label">{t('personalInfoPage.region')}</div>
+                  <input type="text" placeholder={t('personalInfoPage.regionPlaceholder')} className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Gender</div>
+                  <div className="info-label">{t('personalInfoPage.gender')}</div>
                   <select className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}}>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
+                    <option value="male">{t('personalInfoPage.genderMale')}</option>
+                    <option value="female">{t('personalInfoPage.genderFemale')}</option>
                   </select>
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Date of Birth</div>
+                  <div className="info-label">{t('personalInfoPage.dateOfBirth')}</div>
                   <input type="date" className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}} />
                 </div>
                 <div className="info-item" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
-                  <div className="info-label">Age Bracket</div>
+                  <div className="info-label">{t('personalInfoPage.ageBracket')}</div>
                   <select className="w-full bg-transparent border-none outline-none" style={{color: 'var(--text-secondary)'}}>
-                    <option value="0-13">0-13</option>
-                    <option value="14-25">14-25</option>
-                    <option value="26-35">26-35</option>
-                    <option value="36-45">36-45</option>
-                    <option value="46-55">46-55</option>
-                    <option value="56+">56+</option>
+                    <option value="0-13">{t('personalInfoPage.ageBracket0')}</option>
+                    <option value="14-25">{t('personalInfoPage.ageBracket1')}</option>
+                    <option value="26-35">{t('personalInfoPage.ageBracket2')}</option>
+                    <option value="36-45">{t('personalInfoPage.ageBracket3')}</option>
+                    <option value="46-55">{t('personalInfoPage.ageBracket4')}</option>
+                    <option value="56+">{t('personalInfoPage.ageBracket5')}</option>
                   </select>
                 </div>
               </div>
@@ -353,7 +354,7 @@ const PersonalInfoPage: React.FC = () => {
                   onMouseEnter={handleCursorEnter}
                   onMouseLeave={handleCursorLeave}
                 >
-                  Proceed to Next Step
+                  {t('common.proceedToNext')}
                 </button>
               </div>
             </form>
@@ -362,28 +363,7 @@ const PersonalInfoPage: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="footer">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-center mb-8">
-            <div className="logo">
-              <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="url(#gradient2)"/>
-                <defs>
-                  <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{stopColor:'#FCD34D'}}/>
-                    <stop offset="50%" style={{stopColor:'#F59E0B'}}/>
-                    <stop offset="100%" style={{stopColor:'#10B981'}}/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-          <h3 className="text-2xl font-bold text-yellow-400 mb-4">Tanzania Small Scale Entrepreneurs Foundation (TSEF)</h3>
-          <p className="text-gray-400 mb-2">P.O. Box 12345, Dar es Salaam, Tanzania</p>
-          <p className="text-gray-400 mb-2">info@tsef.or.tz | +255 123 456 789</p>
-          <p className="text-xs text-gray-500 mt-8">© 2024 TSEF. All rights reserved. Empowering Tanzanian Entrepreneurs.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 };

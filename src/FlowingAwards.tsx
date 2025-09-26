@@ -6,23 +6,79 @@ const FlowingAwards: React.FC = () => {
   const headerRef = useRef<HTMLElement>(null);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitted'>('idle');
 
-  // Custom cursor effect with smoother animation
+  // Custom cursor effect with smoother animation and ripples
   useEffect(() => {
     let mouseX = 0;
     let mouseY = 0;
     let cursorX = 0;
     let cursorY = 0;
+    let lastRippleTime = 0;
+    const trailElements: HTMLElement[] = [];
+
+    const createRipple = (x: number, y: number) => {
+      const ripple = document.createElement('div');
+      ripple.className = 'cursor-ripple';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      document.body.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 800);
+    };
+
+    const createTrail = (x: number, y: number) => {
+      const trail = document.createElement('div');
+      trail.className = 'cursor-trail';
+      trail.style.left = (x - 4) + 'px';
+      trail.style.top = (y - 4) + 'px';
+      document.body.appendChild(trail);
+      
+      trailElements.push(trail);
+      
+      // Fade out and remove trail
+      setTimeout(() => {
+        trail.style.animation = 'trailFade 0.5s ease-out forwards';
+        setTimeout(() => {
+          trail.remove();
+          const index = trailElements.indexOf(trail);
+          if (index > -1) trailElements.splice(index, 1);
+        }, 500);
+      }, 100);
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      
+      const now = Date.now();
+      
+      // Create ripple effect every 200ms
+      if (now - lastRippleTime > 200) {
+        createRipple(mouseX, mouseY);
+        lastRippleTime = now;
+      }
+      
+      // Create trail effect more frequently
+      if (Math.random() > 0.7) {
+        createTrail(mouseX, mouseY);
+      }
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      // Create multiple ripples on click
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          createRipple(e.clientX, e.clientY);
+        }, i * 100);
+      }
     };
 
     const animateCursor = () => {
       const dx = mouseX - cursorX;
       const dy = mouseY - cursorY;
       
-      cursorX += dx * 0.2; // Increased from 0.1 for faster response
+      cursorX += dx * 0.2;
       cursorY += dy * 0.2;
       
       if (cursorRef.current) {
@@ -33,9 +89,15 @@ const FlowingAwards: React.FC = () => {
     };
 
     document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('click', handleClick);
     animateCursor();
 
-    return () => document.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('click', handleClick);
+      // Clean up any remaining trail elements
+      trailElements.forEach(trail => trail.remove());
+    };
   }, []);
 
   // Scroll progress and header effects

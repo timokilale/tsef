@@ -1,13 +1,13 @@
 :root {
     --primary: #F59E0B;
     --primary-light: #FCD34D;
-    --primary-dark: #D97706;
-    --accent: #10B981;
-    --bg-primary: #0F0A00;
-    --bg-secondary: #1A1308;
-    --text-primary: #FBBF24;
-    --text-secondary: #F3F4F6;
-    --text-muted: #9CA3AF;
+    --primary-dark: #B45309; /* slightly deeper for contrast */
+    --accent: #0EA776; /* slightly deeper green */
+    --bg-primary: #070400; /* darker base */
+    --bg-secondary: #120D05; /* darker secondary */
+    --text-primary: #F8C23A;
+    --text-secondary: #F9FAFB; /* brighter text for contrast */
+    --text-muted: #C7CDD6; /* a bit brighter muted for readability */
 }
 
 * {
@@ -55,7 +55,7 @@ body {
     width: 100%;
     height: 100%;
     z-index: -1;
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+    background: linear-gradient(135deg, #050300 0%, var(--bg-secondary) 50%, #0A0600 100%);
     background-size: 400% 400%;
     animation: flowingGradient 20s ease infinite;
 }
@@ -95,8 +95,8 @@ body {
 
 .header-scrolled {
     backdrop-filter: blur(30px);
-    background: rgba(15, 10, 0, 0.9);
-    border-bottom-color: rgba(245, 158, 11, 0.3);
+    background: rgba(7, 4, 0, 0.92);
+    border-bottom-color: rgba(245, 158, 11, 0.45);
 }
 
 .logo {
@@ -120,7 +120,7 @@ body {
 .section-card {
     background: rgba(26, 19, 8, 0.6);
     backdrop-filter: blur(20px);
-    border: 1px solid rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 24px;
     overflow: hidden;
     position: relative;
@@ -146,8 +146,8 @@ body {
 
 .section-card:hover {
     transform: translateY(-10px);
-    border-color: rgba(245, 158, 11, 0.4);
-    box-shadow: 0 20px 40px rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 24px 48px rgba(245, 158, 11, 0.14);
 }
 
 .section-card.visible {
@@ -246,14 +246,14 @@ body {
     position: relative;
     padding: 1rem;
     border-radius: 16px;
-    background: rgba(245, 158, 11, 0.05);
-    border: 1px solid rgba(245, 158, 11, 0.1);
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
     transition: all 0.3s ease;
 }
 
 .info-item:hover {
-    background: rgba(245, 158, 11, 0.1);
-    border-color: rgba(245, 158, 11, 0.2);
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.4);
     transform: translateY(-2px);
 }
 
@@ -372,8 +372,8 @@ body {
 
 .btn-secondary {
     padding: 1rem 2.5rem;
-    background: rgba(245, 158, 11, 0.1);
-    border: 2px solid rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.14);
+    border: 2px solid rgba(245, 158, 11, 0.45);
     border-radius: 50px;
     color: var(--primary-light);
     font-weight: 600;
@@ -384,8 +384,8 @@ body {
 }
 
 .btn-secondary:hover {
-    background: rgba(245, 158, 11, 0.2);
-    border-color: var(--primary);
+    background: rgba(245, 158, 11, 0.22);
+    border-color: var(--primary-light);
     transform: translateY(-3px);
 }
 

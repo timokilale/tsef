@@ -274,7 +274,7 @@ const RegFeePage: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h1 className="main-title reveal-text">Registration Fee Information</h1>
-            <p className="main-subtitle reveal-text">Choose the category that best fits your profile to begin your entrepreneurial awards journey.</p>
+            <p className="main-subtitle reveal-text"></p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
@@ -292,11 +292,11 @@ const RegFeePage: React.FC = () => {
                 <div className="info-item mb-6">
                   <div className="info-label">Registration Fee</div>
                   <div className="text-4xl font-bold" style={{ color: 'var(--primary)' }}>
-                    $50 <span className="text-base font-normal" style={{ color: 'var(--text-muted)' }}>/ entry</span>
+                  Tzs 10,000/= <span className="text-base font-normal" style={{ color: 'var(--text-muted)' }}></span>
                   </div>
                 </div>
                 
-                <div className="info-item mb-6">
+                {/*<div className="info-item mb-6">
                   <div className="info-label">What's Included</div>
                   <ul className="mt-4 space-y-3" style={{ color: 'var(--text-secondary)' }}>
                     <li className="flex items-center gap-3">
@@ -316,7 +316,7 @@ const RegFeePage: React.FC = () => {
                       <span>Digital certificate of participation</span>
                     </li>
                   </ul>
-                </div>
+                </div>*/}
 
                 <button 
                   onClick={() => navigate('/register/personal')} 
@@ -336,18 +336,17 @@ const RegFeePage: React.FC = () => {
                   <div className="section-icon">
                     <span className="material-symbols-outlined" style={{fontSize: '18px'}}>business</span>
                   </div>
-                  Organization/Company
-                </div>
+                  Corporate, Institution or Organization                </div>
               </div>
               <div className="p-8">
                 <div className="info-item mb-6">
                   <div className="info-label">Registration Fee</div>
                   <div className="text-4xl font-bold" style={{ color: 'var(--primary)' }}>
-                    $150 <span className="text-base font-normal" style={{ color: 'var(--text-muted)' }}>/ entry</span>
+                  Tzs 30,000/= <span className="text-base font-normal" style={{ color: 'var(--text-muted)' }}></span>
                   </div>
                 </div>
                 
-                <div className="info-item mb-6">
+                {/*<div className="info-item mb-6">
                   <div className="info-label">What's Included</div>
                   <ul className="mt-4 space-y-3" style={{ color: 'var(--text-secondary)' }}>
                     <li className="flex items-center gap-3">
@@ -371,7 +370,7 @@ const RegFeePage: React.FC = () => {
                       <span>Networking opportunities</span>
                     </li>
                   </ul>
-                </div>
+                </div>*/}
 
                 <button 
                   onClick={() => navigate('/register/personal')} 
@@ -392,20 +391,20 @@ const RegFeePage: React.FC = () => {
                 <div className="info-grid">
                   <div className="info-item">
                     <div className="info-label">Bank Name</div>
-                    <div className="info-value">CRDB Bank Tanzania</div>
+                    <div className="info-value">NATIONAL BANK OF COMMERCE (NBC)</div>
                   </div>
                   <div className="info-item">
                     <div className="info-label">Account Name</div>
-                    <div className="info-value">TSEF Awards Foundation</div>
+                    <div className="info-value">TANZANIA SMALL SCALE ENTERPRENEURS FOUNDATION</div>
                   </div>
                   <div className="info-item">
                     <div className="info-label">Account Number</div>
-                    <div className="info-value">0150-123456-00</div>
+                    <div className="info-value">074172000208</div>
                   </div>
-                  <div className="info-item">
+                  {/*<div className="info-item">
                     <div className="info-label">Swift Code</div>
                     <div className="info-value">CORUTZTZ</div>
-                  </div>
+                  </div>*/}
                 </div>
                 <p className="mt-6 text-sm" style={{ color: 'var(--text-muted)' }}>
                   Please keep your payment receipt as you'll need to upload it during the registration process.
@@ -435,7 +434,7 @@ const RegFeePage: React.FC = () => {
           </div>
           <h3 className="text-2xl font-bold text-yellow-400 mb-4">Tanzania Small Scale Entrepreneurs Foundation (TSEF)</h3>
           <p className="text-gray-400 mb-2">P.O. Box 12345, Dar es Salaam, Tanzania</p>
-          <p className="text-gray-400 mb-2">info@tsef.or.tz | +255 123 456 789</p>
+          <p className="text-gray-400 mb-2">tseftz2021@gmail.com | +255 768991166 | +255 655991166</p>
           <p className="text-xs text-gray-500 mt-8">© 2024 TSEF. All rights reserved. Empowering Tanzanian Entrepreneurs.</p>
         </div>
       </footer>

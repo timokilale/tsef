@@ -17,7 +17,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Playfair Display', serif;
     background: var(--bg-primary);
     color: var(--text-secondary);
     overflow-x: hidden;
@@ -258,6 +258,7 @@ body {
 }
 
 .info-label {
+    font-family: 'Playfair Display', serif;
     font-size: 0.875rem;
     color: var(--text-muted);
     margin-bottom: 0.5rem;
@@ -266,6 +267,7 @@ body {
 }
 
 .info-value {
+    font-family: 'Playfair Display', serif;
     font-weight: 600;
     color: var(--text-secondary);
     font-size: 1rem;
@@ -309,6 +311,7 @@ body {
 }
 
 .main-subtitle {
+    font-family: 'Playfair Display', serif;
     text-align: center;
     font-size: 1.25rem;
     color: var(--text-muted);
@@ -333,6 +336,7 @@ body {
 }
 
 .btn-primary {
+    font-family: 'Playfair Display', serif;
     padding: 1rem 2.5rem;
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     border: none;
@@ -371,6 +375,7 @@ body {
 }
 
 .btn-secondary {
+    font-family: 'Playfair Display', serif;
     padding: 1rem 2.5rem;
     background: rgba(245, 158, 11, 0.14);
     border: 2px solid rgba(245, 158, 11, 0.45);

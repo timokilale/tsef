@@ -264,19 +264,68 @@ const WelcomePage: React.FC = () => {
       <main className="container mx-auto px-6 py-16 min-h-screen flex items-center justify-center">
         <div className="max-w-6xl mx-auto text-center">
           <div className="space-y-16">
-            <div className="space-y-8">
-              <h1 className="main-title reveal-text text-4xl md:text-5xl lg:text-6xl font-extrabold">
-                MJASIRIAMALI JASIRI AWARDS
-              </h1>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold reveal-text" style={{ color: 'var(--primary)' }}>
-                Tuzo za Wajasiriamali Bora Tanzania
-              </h2>
-              <p className="main-subtitle reveal-text max-w-4xl mx-auto text-lg md:text-xl leading-relaxed">
-                Welcome to the Mjasiriamali Jasiri Awards, a prestigious initiative by the Tanzania Small Scale Entrepreneurs Foundation (TSEF). This platform celebrates and empowers the entrepreneurial spirit across Tanzania.
-              </p>
+            <div className="space-y-12">
+              {/* Main Title Section */}
+              <div className="space-y-6">
+                <h1 className="main-title reveal-text text-4xl md:text-5xl lg:text-6xl font-extrabold">
+                  MJASIRIAMALI JASIRI AWARDS
+                </h1>
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold reveal-text" style={{ color: 'var(--primary)' }}>
+                  Tuzo za Wajasiriamali Bora Tanzania
+                </h2>
+              </div>
+
+              {/* Welcome Section */}
+              <div className="space-y-8 max-w-5xl mx-auto">
+                <div className="text-center space-y-4">
+                  <h3 className="text-xl md:text-2xl font-semibold reveal-text" style={{ color: 'var(--text-primary)' }}>
+                    Welcome to Tanzania's Premier Entrepreneurship Awards
+                  </h3>
+                  <p className="text-lg md:text-xl leading-relaxed reveal-text" style={{ color: 'var(--text-muted)' }}>
+                    Celebrating Excellence in Tanzanian Entrepreneurship
+                  </p>
+                </div>
+
+                {/* Key Information Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                  <div className="bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 backdrop-blur-sm border border-yellow-500/20 rounded-2xl p-6 reveal-text">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center">
+                        <span className="material-symbols-outlined text-black text-lg">emoji_events</span>
+                      </div>
+                      <h4 className="text-lg font-semibold" style={{ color: 'var(--primary-light)' }}>About the Awards</h4>
+                    </div>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      The BEST ENTREPRENEURS' AWARDS TANZANIA is a prestigious project under the Tanzania Small Scale Entrepreneurs Foundation (TSEF), recognizing outstanding entrepreneurial achievements across Tanzania.
+                    </p>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-green-500/10 to-green-600/5 backdrop-blur-sm border border-green-500/20 rounded-2xl p-6 reveal-text">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                        <span className="material-symbols-outlined text-black text-lg">how_to_reg</span>
+                      </div>
+                      <h4 className="text-lg font-semibold" style={{ color: 'var(--accent)' }}>How to Participate</h4>
+                    </div>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      All entrepreneurs interested in participating must complete the registration form and submit the required joining fees according to their participant category.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Call to Action Highlight 
+                <div className="text-center mt-8 p-6 bg-gradient-to-r from-yellow-500/5 to-green-500/5 rounded-2xl border border-yellow-500/10 reveal-text">
+                  <p className="text-base md:text-lg font-medium" style={{ color: 'var(--text-secondary)' }}>
+                    Ready to showcase your entrepreneurial journey and compete for prestigious recognition?
+                  </p>
+                  <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>
+                    Begin your registration process below
+                  </p>
+                </div>*/}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/*<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="section-card" data-delay="100" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
                 <div className="card-header">
                   <div className="section-title">
@@ -290,11 +339,12 @@ const WelcomePage: React.FC = () => {
                   <div className="info-grid">
                     <div className="info-item">
                       <div className="info-label">Phone</div>
-                      <div className="info-value">+255 712 345 678</div>
+                      <div className="info-value">+255 655 991 166</div>
+                      <div className="info-value">+255 768 991 166</div>
                     </div>
                     <div className="info-item">
                       <div className="info-label">Email</div>
-                      <div className="info-value">awards@tsef.or.tz</div>
+                      <div className="info-value">tseftz2021@gmail.com</div>
                     </div>
                     <div className="info-item">
                       <div className="info-label">Office Hours</div>
@@ -317,20 +367,20 @@ const WelcomePage: React.FC = () => {
                   <div className="info-grid">
                     <div className="info-item">
                       <div className="info-label">Bank Name</div>
-                      <div className="info-value">CRDB Bank Tanzania</div>
+                      <div className="info-value">NATIONAL BANK OF COMMERCE (NBC)</div>
                     </div>
                     <div className="info-item">
                       <div className="info-label">Account Name</div>
-                      <div className="info-value">TSEF Awards Foundation</div>
+                      <div className="info-value">TANZANIA SMALL SCALE ENTERPRENEURS FOUNDATION</div>
                     </div>
                     <div className="info-item">
                       <div className="info-label">Account Number</div>
-                      <div className="info-value">0150-123456-00</div>
+                      <div className="info-value">074172000208</div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </div>*/}
 
             <div className="section-card" data-delay="300" onMouseEnter={handleCursorEnter} onMouseLeave={handleCursorLeave}>
               <div className="p-12 text-center">
